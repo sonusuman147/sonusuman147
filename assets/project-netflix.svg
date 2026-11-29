@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="122" viewBox="0 0 310 122">
+  <title>Netflix Dashboard</title>
+  <rect x="1" y="1" width="308" height="120" rx="12" fill="#161d2b" stroke="#52607b"/>
+  <g fill="none" stroke="#ba8df8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 49h27M21 43v-8m9 8V29m9 14V22" stroke-width="4"/></g>
+  <g font-family="system-ui, sans-serif">
+    <text x="57" y="32" fill="#f3f5fb" font-size="18" font-weight="700">Netflix Dashboard <tspan fill="#ba8df8">↗</tspan></text>
+    <text x="57" y="55" fill="#d6deed" font-size="14">Explore Netflix genres, releases</text>
+    <text x="57" y="73" fill="#d6deed" font-size="14">and trends by country.</text>
+    <rect x="57" y="84" width="65" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="89.5" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">Tableau</text>
+    <rect x="129" y="84" width="107" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="182.5" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">Data Analysis</text>
+  </g>
+</svg>
