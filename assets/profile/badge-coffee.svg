@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="32" viewBox="0 0 175 32" role="img">
+  <title>Buy Me a Coffee</title>
+  <defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#544126"/><stop offset="1" stop-color="#352A1A"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="174" height="31" rx="8" fill="url(#bg)" stroke="#D8A86E"/>
+  <g font-family="system-ui,sans-serif" fill="#E6EDF3" color="#E6EDF3">
+    <text x="16" y="22" text-anchor="middle" font-weight="750" font-size="18">☕</text>
+    <text x="30" y="21" font-size="13" font-weight="600">Buy Me a Coffee</text>
+    <path d="M159 20l6-6m-5 0h5v5" fill="none" stroke="#E6EDF3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
