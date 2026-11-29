@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="122" viewBox="0 0 310 122">
+  <title>Spendly</title>
+  <rect x="1" y="1" width="308" height="120" rx="12" fill="#161d2b" stroke="#52607b"/>
+  <g fill="none" stroke="#ba8df8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="30" cy="28" rx="13" ry="5"/><path d="M17 28v19c0 7 26 7 26 0V28M17 34c0 7 26 7 26 0m-26 6c0 7 26 7 26 0"/></g>
+  <g font-family="system-ui, sans-serif">
+    <text x="57" y="32" fill="#f3f5fb" font-size="18" font-weight="700">Spendly <tspan fill="#ba8df8">↗</tspan></text>
+    <text x="57" y="55" fill="#d6deed" font-size="14">Personal finance and expense</text>
+    <text x="57" y="73" fill="#d6deed" font-size="14">tracking with spending analytics.</text>
+    <rect x="57" y="84" width="51" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="82.5" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">Flask</text>
+    <rect x="115" y="84" width="58" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="144.0" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">SQLite</text>
+  </g>
+</svg>

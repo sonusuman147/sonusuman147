@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="122" viewBox="0 0 310 122">
+  <title>STEM Quest</title>
+  <rect x="1" y="1" width="308" height="120" rx="12" fill="#161d2b" stroke="#52607b"/>
+  <g fill="none" stroke="#ba8df8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 31 15-8 15 8-15 8-15-8Zm5 3v10q10 8 20 0V34m5-3v13"/></g>
+  <g font-family="system-ui, sans-serif">
+    <text x="57" y="32" fill="#f3f5fb" font-size="18" font-weight="700">STEM Quest <tspan fill="#ba8df8">↗</tspan></text>
+    <text x="57" y="55" fill="#d6deed" font-size="14">Gamified STEM learning</text>
+    <text x="57" y="73" fill="#d6deed" font-size="14">for students in rural schools.</text>
+    <rect x="57" y="84" width="86" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="100.0" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">TypeScript</text>
+    <rect x="150" y="84" width="58" height="22" rx="11" fill="#222c40" stroke="#536079"/>
+    <text x="179.0" y="99" text-anchor="middle" fill="#e4eaf6" font-size="12">Django</text>
+  </g>
+</svg>
