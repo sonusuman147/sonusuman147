@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="32" viewBox="0 0 119 32" role="img">
+  <title>LinkedIn</title>
+  <defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#07558C"/><stop offset="1" stop-color="#173B69"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="118" height="31" rx="8" fill="url(#bg)" stroke="#58A6FF"/>
+  <g font-family="system-ui,sans-serif" fill="#E6EDF3" color="#E6EDF3">
+    <text x="16" y="22" text-anchor="middle" font-weight="750" font-size="18">in</text>
+    <text x="30" y="21" font-size="13" font-weight="600">LinkedIn</text>
+    <path d="M103 20l6-6m-5 0h5v5" fill="none" stroke="#E6EDF3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

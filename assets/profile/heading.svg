@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="53" viewBox="0 0 560 53" role="img">
+  <title>Hi, I’m Sonu Suman Ojha 👋</title>
+  <defs>
+    <linearGradient id="name"><stop stop-color="#C18AF9"/><stop offset=".52" stop-color="#A78BFA"/><stop offset="1" stop-color="#58A6FF"/></linearGradient>
+  </defs>
+  <style>
+    .greeting { fill: #24292f }
+    @media (prefers-color-scheme: dark) { .greeting { fill: #E6EDF3 } }
+  </style>
+  <text x="2" y="40" font-family="system-ui,sans-serif" font-size="39" font-weight="750"><tspan class="greeting">Hi, I’m </tspan><tspan fill="url(#name)">Sonu Suman Ojha</tspan><tspan> 👋</tspan></text>
+</svg>
