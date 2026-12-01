@@ -89,7 +89,9 @@
 </p>
 
 <details>
-<summary>WakaTime coding activity</summary>
+<summary>⏱️ WakaTime Coding Activity</summary>
+
+Seven-day coding activity from [WakaTime](https://wakatime.com/@sonusuman147), refreshed every 12 hours.
 
 <!--START_SECTION:waka-->
 

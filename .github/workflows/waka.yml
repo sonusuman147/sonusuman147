@@ -15,37 +15,80 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Check WakaTime API access
+      - uses: actions/checkout@v4
+      - name: Refresh WakaTime section
         env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
         run: |
-          python3 - <<'PY'
+          python3 - <<'PYCODE'
           import base64
+          from datetime import datetime, timezone
+          from html import escape
           import json
           import os
+          from pathlib import Path
           import urllib.error
           import urllib.request
 
-          key = os.environ.get('WAKATIME_API_KEY', '')
+          key = os.environ.get('WAKATIME_API_KEY')
           if not key:
-              raise SystemExit('WAKATIME_API_KEY repository secret is missing or empty')
-          token = base64.b64encode(key.encode()).decode()
+              raise SystemExit('WAKATIME_API_KEY is missing')
+          authorization = base64.b64encode(key.encode()).decode()
           request = urllib.request.Request(
               'https://wakatime.com/api/v1/users/current/stats/last_7_days',
-              headers={'Authorization': f'Basic {token}', 'User-Agent': 'waka-readme-api-check'},
+              headers={'Authorization': f'Basic {authorization}', 'User-Agent': 'profile-wakatime-refresh'},
           )
           try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  payload = json.load(response)
+              with urllib.request.urlopen(request, timeout=40) as response:
+                  result = json.load(response)
           except urllib.error.HTTPError as error:
-              raise SystemExit(
-                  f'WakaTime API returned HTTP {error.code}. Check the WAKATIME_API_KEY '
-                  'repository secret and WakaTime API access.'
-              ) from None
-          if not isinstance(payload, dict) or not isinstance(payload.get('data'), dict):
-              raise SystemExit('WakaTime API returned an unexpected statistics response')
-          PY
-      - uses: athul/waka-readme@8539bedb8277066fc9fe1b47d1f9b108eb866494 # v0.3.1
-        with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              raise SystemExit(f'WakaTime statistics request failed with HTTP {error.code}') from None
+          data = result.get('data')
+          if not isinstance(data, dict):
+              raise SystemExit('WakaTime returned no statistics data')
+
+          def duration(seconds):
+              minutes = round(seconds / 60)
+              return f'{minutes // 60}h {minutes % 60:02d}m'
+
+          def rows(items, limit):
+              lines = []
+              for item in (items or [])[:limit]:
+                  name = escape(str(item.get('name', 'Unknown')))
+                  percent = max(0, min(100, float(item.get('percent') or 0)))
+                  bar = '█' * round(percent / 5) + '░' * (20 - round(percent / 5))
+                  lines.append(f'| {name} | `{bar}` {percent:.1f}% | {duration(item.get("total_seconds") or 0)} |')
+              return lines
+
+          total = data.get('total_seconds') or 0
+          if not total:
+              content = 'WakaTime has no coding activity for the last seven days. [View on WakaTime](https://wakatime.com/).'
+          else:
+              lines = [f'**Last 7 days** {duration(total)} · **Daily average** {duration(total / 7)}',
+                       '', '**Programming languages**', '', '| Language | Share | Time |', '| --- | --- | ---: |']
+              lines += rows(data.get('languages'), 5)
+              for label, items in [('Editors', data.get('editors')), ('Operating systems', data.get('operating_systems'))]:
+                  lines += ['', f'**{label}**', '', '| Name | Share | Time |', '| --- | --- | ---: |']
+                  lines += rows(items, 5)
+              lines += ['', f'Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC} · [View on WakaTime](https://wakatime.com/)']
+              content = '\n'.join(lines)
+          path = Path('README.md')
+          readme = path.read_text()
+          start, end = '<!--START_SECTION:waka-->', '<!--END_SECTION:waka-->'
+          if readme.count(start) != 1 or readme.count(end) != 1:
+              raise SystemExit('WakaTime section markers are missing or duplicated')
+          before, rest = readme.split(start, 1)
+          _, after = rest.split(end, 1)
+          path.write_text(before + start + '\n\n' + content + '\n\n' + end + after)
+          PYCODE
+      - name: Commit refreshed activity
+        run: |
+          git add README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh WakaTime coding activity"
+          git pull --rebase origin main
+          git push origin HEAD:main
