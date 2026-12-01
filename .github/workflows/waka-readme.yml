@@ -1,24 +1,46 @@
-name: Waka Readme
+name: WakaTime API Check
 
 on:
   schedule:
     # Runs at 12am IST
     - cron: '30 18 * * *'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   update-readme:
-    name: Update Readme with Metrics
+    name: Check WakaTime and GitHub access
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: anmol098/waka-readme-stats@master
-        with:
+      # The existing waka.yml owns the README's waka section. This workflow
+      # checks access without invoking a second writer for the same markers.
+      - name: Check tokens and WakaTime API
+        env:
+          GH_TOKEN: ${{ github.token }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-          SHOW_OS: "True"
-          SHOW_LINES_OF_CODE: "True"
-          SHOW_TOTAL_CODE_TIME: "True"
-          SHOW_COMMIT: "True"
-          SHOW_DAYS_OF_WEEK: "True"
-          SHOW_LANGUAGE: "True"
-          SHOW_LANGUAGE_PER_REPO: "True"
-          SHOW_SHORT_INFO: "True"
+        run: |
+          test -n "$GH_TOKEN" || { echo 'Built-in GitHub token is unavailable'; exit 1; }
+          test -n "$WAKATIME_API_KEY" || { echo 'WAKATIME_API_KEY is missing'; exit 1; }
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ['WAKATIME_API_KEY']
+          credentials = base64.b64encode(key.encode()).decode()
+          request = urllib.request.Request(
+              'https://wakatime.com/api/v1/users/current/stats/last_7_days',
+              headers={'Authorization': f'Basic {credentials}', 'User-Agent': 'profile-wakatime-check'},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f'WakaTime API returned HTTP {error.code}') from None
+          if not isinstance(data.get('data'), dict):
+              raise SystemExit('WakaTime API returned an unexpected response')
+          print('WakaTime API access succeeded')
+          PY
