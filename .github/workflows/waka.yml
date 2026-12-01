@@ -5,13 +5,47 @@ on:
     - cron: '0 */12 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update Readme with WakaTime Stats
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      - uses: athul/waka-readme@master
+      - name: Check WakaTime API access
+        env:
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get('WAKATIME_API_KEY', '')
+          if not key:
+              raise SystemExit('WAKATIME_API_KEY repository secret is missing or empty')
+          token = base64.b64encode(key.encode()).decode()
+          request = urllib.request.Request(
+              'https://wakatime.com/api/v1/users/current/stats/last_7_days',
+              headers={'Authorization': f'Basic {token}', 'User-Agent': 'waka-readme-api-check'},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  payload = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit(
+                  f'WakaTime API returned HTTP {error.code}. Check the WAKATIME_API_KEY '
+                  'repository secret and WakaTime API access.'
+              ) from None
+          if not isinstance(payload, dict) or not isinstance(payload.get('data'), dict):
+              raise SystemExit('WakaTime API returned an unexpected statistics response')
+          PY
+      - uses: athul/waka-readme@8539bedb8277066fc9fe1b47d1f9b108eb866494 # v0.3.1
         with:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
