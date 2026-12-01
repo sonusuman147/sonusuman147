@@ -95,6 +95,32 @@ Seven-day coding activity from [WakaTime](https://wakatime.com/@sonusuman147), r
 
 <!--START_SECTION:waka-->
 
+**Last 7 days** 1h 11m · **Daily average** 0h 10m
+
+**Programming languages**
+
+| Language | Share | Time |
+| --- | --- | ---: |
+| Bash | `█████░░░░░░░░░░░░░░░` 26.2% | 0h 20m |
+| SQL | `████░░░░░░░░░░░░░░░░` 18.2% | 0h 14m |
+| HTML | `███░░░░░░░░░░░░░░░░░` 16.7% | 0h 13m |
+| Markdown | `███░░░░░░░░░░░░░░░░░` 14.2% | 0h 11m |
+| Python | `██░░░░░░░░░░░░░░░░░░` 12.1% | 0h 09m |
+
+**Editors**
+
+| Name | Share | Time |
+| --- | --- | ---: |
+| VS Code | `████████████████████` 100.0% | 1h 17m |
+
+**Operating systems**
+
+| Name | Share | Time |
+| --- | --- | ---: |
+| Windows | `████████████████████` 100.0% | 1h 17m |
+
+Updated 2026-12-01 06:09 UTC · [View on WakaTime](https://wakatime.com/)
+
 <!--END_SECTION:waka-->
 
 </details>
