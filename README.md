@@ -95,31 +95,31 @@ Seven-day coding activity from [WakaTime](https://wakatime.com/@sonusuman147), r
 
 <!--START_SECTION:waka-->
 
-**Last 7 days** 1h 11m · **Daily average** 0h 10m
+**Last 7 days** 1h 04m · **Daily average** 0h 09m
 
 **Programming languages**
 
 | Language | Share | Time |
 | --- | --- | ---: |
-| Bash | `█████░░░░░░░░░░░░░░░` 26.2% | 0h 20m |
-| SQL | `████░░░░░░░░░░░░░░░░` 18.2% | 0h 14m |
-| HTML | `███░░░░░░░░░░░░░░░░░` 16.7% | 0h 13m |
-| Markdown | `███░░░░░░░░░░░░░░░░░` 14.2% | 0h 11m |
-| Python | `██░░░░░░░░░░░░░░░░░░` 12.1% | 0h 09m |
+| Bash | `████░░░░░░░░░░░░░░░░` 22.2% | 0h 14m |
+| SQL | `████░░░░░░░░░░░░░░░░` 21.9% | 0h 14m |
+| HTML | `████░░░░░░░░░░░░░░░░` 20.0% | 0h 13m |
+| Markdown | `███░░░░░░░░░░░░░░░░░` 17.0% | 0h 11m |
+| Python | `███░░░░░░░░░░░░░░░░░` 14.5% | 0h 09m |
 
 **Editors**
 
 | Name | Share | Time |
 | --- | --- | ---: |
-| VS Code | `████████████████████` 100.0% | 1h 17m |
+| VS Code | `████████████████████` 100.0% | 1h 04m |
 
 **Operating systems**
 
 | Name | Share | Time |
 | --- | --- | ---: |
-| Windows | `████████████████████` 100.0% | 1h 17m |
+| Windows | `████████████████████` 100.0% | 1h 04m |
 
-Updated 2026-12-01 06:09 UTC · [View on WakaTime](https://wakatime.com/)
+Updated 2026-12-02 10:04 UTC · [View on WakaTime](https://wakatime.com/)
 
 <!--END_SECTION:waka-->
 
