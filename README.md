@@ -88,42 +88,6 @@
   </a>
 </p>
 
-<details>
-<summary>⏱️ WakaTime Coding Activity</summary>
-
-Seven-day coding activity from [WakaTime](https://wakatime.com/@sonusuman147), refreshed every 12 hours.
-
-<!--START_SECTION:waka-->
-
-**Last 7 days** 1h 04m · **Daily average** 0h 09m
-
-**Programming languages**
-
-| Language | Share | Time |
-| --- | --- | ---: |
-| Bash | `████░░░░░░░░░░░░░░░░` 22.2% | 0h 14m |
-| SQL | `████░░░░░░░░░░░░░░░░` 21.9% | 0h 14m |
-| HTML | `████░░░░░░░░░░░░░░░░` 20.0% | 0h 13m |
-| Markdown | `███░░░░░░░░░░░░░░░░░` 17.0% | 0h 11m |
-| Python | `███░░░░░░░░░░░░░░░░░` 14.5% | 0h 09m |
-
-**Editors**
-
-| Name | Share | Time |
-| --- | --- | ---: |
-| VS Code | `████████████████████` 100.0% | 1h 04m |
-
-**Operating systems**
-
-| Name | Share | Time |
-| --- | --- | ---: |
-| Windows | `████████████████████` 100.0% | 1h 04m |
-
-Updated 2026-12-02 10:04 UTC · [View on WakaTime](https://wakatime.com/)
-
-<!--END_SECTION:waka-->
-
-</details>
 
 ## 🎮 Contribution Pac-Man Game
 
